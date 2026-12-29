@@ -1,0 +1,78 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+
+group = 'dev.dani.bigbeacons'
+version = mod_version
+
+base {
+    archivesName = 'BigBeacons-NeoForge-1.21.1'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+repositories {
+    maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+}
+
+neoForge {
+    version = neoforge_version
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+
+    mods {
+        bigbeacons {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+dependencies {
+    // NeoForge supplies Mixin at runtime; this dependency is for compile-time annotations/AP.
+    compileOnly 'org.spongepowered:mixin:0.8.7'
+    annotationProcessor 'org.spongepowered:mixin:0.8.7:processor'
+}
+
+// Generate the production refmap and register the Mixin configuration with ModDevGradle.
+mixin {
+    add sourceSets.main, 'bigbeacons.refmap.json'
+    config 'bigbeacons.mixins.json'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(version: project.version,
+               minecraft_version: minecraft_version,
+               neoforge_version: neoforge_version)
+    }
+}
+
+jar {
+    manifest {
+        attributes([
+            'Specification-Title': 'Big Beacons',
+            'Specification-Vendor': 'ColdLavaLamp / Dani port',
+            'Specification-Version': '1',
+            'Implementation-Title': project.name,
+            'Implementation-Version': project.version,
+            'MixinConfigs': 'bigbeacons.mixins.json'
+        ])
+    }
+}

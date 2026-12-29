@@ -1,0 +1,31 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="GPL-3.0-only"
+
+[[mods]]
+modId="bigbeacons"
+version="${version}"
+displayName="Big Beacons"
+authors="ColdLavaLamp; NeoForge port by Dani"
+description='''Allows beacon pyramids to reach level 16, removes the payment item requirement, and restores the expanded Big Beacons interface.'''
+logoFile="assets/bigbeacons/icon.png"
+
+[[mixins]]
+config="bigbeacons.mixins.json"
+
+[[accessTransformers]]
+file="META-INF/accesstransformer.cfg"
+
+[[dependencies.bigbeacons]]
+modId="neoforge"
+type="required"
+versionRange="[${neoforge_version},)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.bigbeacons]]
+modId="minecraft"
+type="required"
+versionRange="[${minecraft_version}]"
+ordering="NONE"
+side="BOTH"
