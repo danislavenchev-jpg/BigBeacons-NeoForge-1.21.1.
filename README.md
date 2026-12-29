@@ -34,3 +34,6 @@ Original mod: Big Beacons by ColdLavaLamp. The original JAR contains the GPL-3.0
 
 ## Validation status
 The source, resource paths, JSON, and mod metadata have been statically checked. A local Gradle build and in-game client/server test were not run in this environment, so this source package must not be treated as a verified compiled JAR yet.
+
+
+Source project was pushed to the repository; the Actions workflow runs on the next push or manual dispatch.
