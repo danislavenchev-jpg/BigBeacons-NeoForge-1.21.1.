@@ -35,6 +35,8 @@ public abstract class BeaconBlockEntityMixin {
     )
     private static List<List<Holder<MobEffect>>> bigbeacons$expandEffectTiers(
             Object a, Object b, Object c, Object d) {
+        // Keep the original Big Beacons 1.2.7 order. The screen maps these primary groups
+        // to pyramid levels 1, 2, 3, 5, 6, 7, 8, and 9. Level 4 is reserved for Secondary Power.
         return List.of(
                 List.of(MobEffects.MOVEMENT_SPEED, MobEffects.DIG_SPEED),
                 List.of(MobEffects.DAMAGE_RESISTANCE, MobEffects.JUMP),
@@ -60,6 +62,7 @@ public abstract class BeaconBlockEntityMixin {
             Holder<MobEffect> primary,
             Holder<MobEffect> secondary,
             CallbackInfo ci) {
+        // Levels 1-9 use vanilla's normal primary/secondary effect application.
         if (level.isClientSide || beaconLevel < 10) {
             return;
         }
@@ -70,14 +73,14 @@ public abstract class BeaconBlockEntityMixin {
         List<Player> players = level.getEntitiesOfClass(Player.class, effectArea);
         int duration = (9 + beaconLevel * 2) * 20;
 
-        // The tertiary panel grants amplifier III only when primary and secondary match.
+        // At level 10+, selecting the same primary and secondary effect upgrades it to level III.
         if (primary != null && Objects.equals(primary, secondary)) {
             for (Player player : players) {
                 player.addEffect(new MobEffectInstance(primary, duration, 2, true, true));
             }
         }
 
-        // Level 16 flight is only sent to clients that acknowledged the optional mod check.
+        // Level 16 grants the hidden custom Flight effect only to clients with this mod installed.
         if (beaconLevel >= 16) {
             for (Player player : players) {
                 if (!(player instanceof ServerPlayer serverPlayer)
