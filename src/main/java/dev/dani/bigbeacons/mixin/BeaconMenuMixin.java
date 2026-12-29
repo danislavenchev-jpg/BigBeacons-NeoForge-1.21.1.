@@ -50,17 +50,6 @@ public abstract class BeaconMenuMixin {
     }
 
     @Redirect(
-            method = "quickMoveStack",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/world/inventory/BeaconMenu$PaymentSlot;hasItem()Z"
-            )
-    )
-    private boolean bigbeacons$preventShiftClickingIntoPaymentSlot(@Coerce Slot slot) {
-        return true;
-    }
-
-    @Redirect(
             method = "updateEffects",
             at = @At(
                     value = "INVOKE",
