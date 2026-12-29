@@ -1,39 +1,62 @@
 # Big Beacons — NeoForge 1.21.1
 
-NeoForge source port of **Big Beacons 1.2.7**, based on the uploaded Fabric 1.21.1 JAR and the upstream author's 1.21.1 source.
+NeoForge source port of **Big Beacons 1.2.7**, based on the uploaded Fabric 1.21.1 JAR and the upstream author's source.
 
 ## Target
 - Minecraft: 1.21.1
-- NeoForge: 21.1.267
+- NeoForge: 21.1.268
 - Java: 21
 - Mod ID: `bigbeacons`
 
-## Preserved behavior
-- Reuses the original `bigbeacon.png` GUI texture from the supplied Fabric JAR.
-- Restores the expanded Beacon screen with Primary, Secondary, and Tertiary Power panels and the original button/label placement.
-- Moves the payment slot outside the visible screen and bypasses the payment-item check, so selecting beacon powers does not consume or require an ingot.
-- Expands the beacon pyramid level limit from 4 to 16.
-- Keeps the eight original effect groups: Speed/Haste, Resistance/Jump Boost, Strength, Regeneration, Fire Resistance, Saturation, Absorption, and Luck.
-- At level 10, matching primary and secondary powers also grant the primary effect at amplifier 2 (level III).
-- At level 16, players with this mod installed receive the custom Flight effect. The custom effect is hidden from the inventory and the HUD, as in the original design.
-- Luck adds to Looting and Fortune calculations.
-- Uses NeoForge payload registration and client-extension events for tasks that do not need mixins.
+## Beacon power progression
 
-## Beacon structure note
-The supplied upstream source raises the maximum level of a **single beacon pyramid** to 16. It does not contain a mechanic that merges ten separate beacon blocks into one beacon using a 34×37 ore-block rectangle. That additional multi-beacon merge mechanic is not included in this port.
+The port preserves the original 1.2.7 effect order and tier unlocks:
+
+| Pyramid level | Available power |
+|---:|---|
+| 1 | Primary: Speed or Haste |
+| 2 | Primary: Resistance or Jump Boost |
+| 3 | Primary: Strength |
+| 4 | Secondary: Regeneration, or the selected Primary effect upgraded to level II |
+| 5 | Primary: Regeneration |
+| 6 | Primary: Fire Resistance |
+| 7 | Primary: Saturation |
+| 8 | Primary: Absorption |
+| 9 | Primary: Luck |
+| 10 | When Primary and Secondary match, the Primary effect is upgraded to level III |
+| 16 | Grants the special Flight effect to players with the mod installed |
+
+Levels 1–9 use Minecraft's normal beacon effect application. The port extends the effect-choice list and unlock tiers, then adds the original level-10 level-III upgrade and level-16 Flight behavior. Luck also adds levels to Fortune and Looting, matching the original mod description.
+
+## Preserved behavior
+- Reuses the original `bigbeacon.png` GUI texture.
+- Restores the expanded Beacon screen with Primary, Secondary, and Tertiary Power panels and the original button/label placement.
+- Replaces only the Beacon screen background texture; vanilla button sprites remain vanilla.
+- Moves the payment slot outside the visible screen and bypasses the payment-item check, so selecting beacon powers does not consume or require an ingot.
+- Expands the maximum pyramid level from 4 to 16.
+- Keeps the eight original primary effect groups in their original order.
+- Keeps Luck's Fortune and Looting bonuses.
+- Uses NeoForge payload registration and client-extension events for tasks that do not need mixins.
+- Sends the custom Flight effect only to clients that acknowledge having Big Beacons installed, preserving vanilla-client compatibility.
+
+## Structure note
+
+The upstream source raises the maximum level of a **single beacon pyramid** to 16. It does not contain a mechanic that merges ten separate beacon blocks into one beacon using a 34×37 ore-block rectangle. That additional multi-beacon merge mechanic is not included in this port.
 
 ## Build
+
 Use Java 21 and Gradle 8.10.2:
+
 ```bash
 gradle --no-daemon clean build
 ```
-The GitHub Actions workflow at `.github/workflows/build.yml` performs this build and uploads the resulting JAR as an Actions artifact.
+
+The GitHub Actions workflow at `.github/workflows/build.yml` builds the mod and uploads the resulting JAR as an Actions artifact.
 
 ## Attribution and license
-Original mod: Big Beacons by ColdLavaLamp. The original JAR contains the GPL-3.0 license text; it is retained as `LICENSE_bigbeacons`. This port also uses the original GUI and effect texture assets.
+
+Original mod: Big Beacons by ColdLavaLamp. The uploaded original JAR contains the GNU GPL v3 license text; it is retained as `LICENSE_bigbeacons`. This port also uses the original GUI and effect texture assets.
 
 ## Validation status
-The source, resource paths, JSON, and mod metadata have been statically checked. A local Gradle build and in-game client/server test were not run in this environment, so this source package must not be treated as a verified compiled JAR yet.
 
-
-Source project was pushed to the repository; the Actions workflow runs on the next push or manual dispatch.
+The source changes have been pushed to the repository. The GitHub Actions build is the compile check; an in-game client/server test is still required to confirm the GUI sprites and every effect tier in your Minecraft instance.
