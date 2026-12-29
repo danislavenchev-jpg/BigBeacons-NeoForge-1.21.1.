@@ -1,6 +1,6 @@
 package dev.dani.bigbeacons;
 
-import dev.dani.bigbeacons.network.ModCheckPayload;
+import dev.dani.bigbeacons.network.ModCheckS2CPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Abilities;
@@ -18,7 +18,7 @@ public final class CommonEvents {
     public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             PlayerModdedState.remove(player.getUUID());
-            PacketDistributor.sendToPlayer(player, new ModCheckPayload(false));
+            PacketDistributor.sendToPlayer(player, new ModCheckS2CPayload(false));
         }
     }
 
@@ -26,7 +26,7 @@ public final class CommonEvents {
     public static void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             PlayerModdedState.remove(player.getUUID());
-            PacketDistributor.sendToPlayer(player, new ModCheckPayload(false));
+            PacketDistributor.sendToPlayer(player, new ModCheckS2CPayload(false));
         }
     }
 
