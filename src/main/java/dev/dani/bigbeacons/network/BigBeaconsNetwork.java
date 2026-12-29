@@ -9,14 +9,15 @@ public final class BigBeaconsNetwork {
     private BigBeaconsNetwork() {}
 
     public static void registerPayloads(RegisterPayloadHandlersEvent event) {
+        // NeoForge uses one global payload ID registry. Give each direction its own ID.
         // Both directions are optional so vanilla clients are not rejected during login.
-        var registrar = event.registrar("1").optional();
+        var registrar = event.registrar("2").optional();
 
-        registrar.playToClient(ModCheckPayload.TYPE, ModCheckPayload.STREAM_CODEC,
+        registrar.playToClient(ModCheckS2CPayload.TYPE, ModCheckS2CPayload.STREAM_CODEC,
                 (payload, context) -> context.enqueueWork(() ->
-                        PacketDistributor.sendToServer(new ModCheckPayload(true))));
+                        PacketDistributor.sendToServer(new ModCheckC2SPayload(true))));
 
-        registrar.playToServer(ModCheckPayload.TYPE, ModCheckPayload.STREAM_CODEC,
+        registrar.playToServer(ModCheckC2SPayload.TYPE, ModCheckC2SPayload.STREAM_CODEC,
                 (payload, context) -> context.enqueueWork(() -> {
                     if (payload.acknowledgement() && context.player() instanceof ServerPlayer player) {
                         PlayerModdedState.markModded(player.getUUID());
