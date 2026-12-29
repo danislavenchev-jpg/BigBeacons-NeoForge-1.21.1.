@@ -11,6 +11,7 @@ import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Coerce;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
@@ -56,7 +57,7 @@ public abstract class BeaconMenuMixin {
                     target = "Lnet/minecraft/world/inventory/BeaconMenu$PaymentSlot;hasItem()Z"
             )
     )
-    private boolean bigbeacons$preventShiftClickingIntoPaymentSlot(Slot slot) {
+    private boolean bigbeacons$preventShiftClickingIntoPaymentSlot(@Coerce Slot slot) {
         return true;
     }
 
@@ -67,7 +68,7 @@ public abstract class BeaconMenuMixin {
                     target = "Lnet/minecraft/world/inventory/BeaconMenu$PaymentSlot;hasItem()Z"
             )
     )
-    private boolean bigbeacons$allowSelectingWithoutPayment(Slot slot) {
+    private boolean bigbeacons$allowSelectingWithoutPayment(@Coerce Slot slot) {
         return true;
     }
 
