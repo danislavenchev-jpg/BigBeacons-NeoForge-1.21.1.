@@ -34,25 +34,13 @@ neoForge {
     }
 }
 
-dependencies {
-    // Mixin is provided by NeoForge at compile/runtime; the processor creates the refmap.
-    annotationProcessor 'org.spongepowered:mixin:0.8.7:processor'
-}
-
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.release = 21
-    options.compilerArgs += [
-        "-AoutRefMapFile=${layout.buildDirectory.file('tmp/compileJava/compileJava-refmap/bigbeacons.refmap.json').get().asFile}"
-    ]
 }
 
 processResources {
-    dependsOn tasks.named('compileJava')
     inputs.property 'version', project.version
-    from(layout.buildDirectory.file('tmp/compileJava/compileJava-refmap/bigbeacons.refmap.json')) {
-        into ''
-    }
     filesMatching('META-INF/neoforge.mods.toml') {
         expand(version: project.version,
                minecraft_version: minecraft_version,
