@@ -41,7 +41,8 @@ public abstract class BeaconScreenMixin extends AbstractContainerScreen<BeaconMe
             method = "<clinit>",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/resources/ResourceLocation;withDefaultNamespace(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;"
+                    target = "Lnet/minecraft/resources/ResourceLocation;withDefaultNamespace(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;",
+                    ordinal = 0
             )
     )
     private static ResourceLocation bigbeacons$useExpandedTexture(String ignored) {
@@ -106,6 +107,7 @@ public abstract class BeaconScreenMixin extends AbstractContainerScreen<BeaconMe
             index = 5
     )
     private int bigbeacons$adjustTierNumbers(int originalTier) {
+        // Primary option groups after Strength skip tier 4, reserved for Secondary Power.
         return originalTier >= 3 ? originalTier + 1 : originalTier;
     }
 
