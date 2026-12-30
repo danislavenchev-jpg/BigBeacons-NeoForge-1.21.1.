@@ -5,7 +5,6 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
@@ -36,8 +35,8 @@ public abstract class FortuneMixin {
             return;
         }
 
-        int fortuneLevel = EnchantmentHelper.getItemEnchantmentLevel(
-                this.enchantment, entity.getMainHandItem());
+        // Use NeoForge's gameplay enchantment API so item/enchantment extensions are respected.
+        int fortuneLevel = entity.getMainHandItem().getEnchantmentLevel(this.enchantment);
         fortuneLevel += entity.getEffect(MobEffects.LUCK).getAmplifier() + 1;
 
         int bonus = context.getRandom().nextInt(fortuneLevel + 2) - 1;
