@@ -14,19 +14,30 @@ The port preserves the original 1.2.7 effect order and tier unlocks:
 
 | Pyramid level | Available power |
 |---:|---|
-| 1 | Primary: Speed or Haste |
-| 2 | Primary: Resistance or Jump Boost |
-| 3 | Primary: Strength |
-| 4 | Secondary: Regeneration, or the selected Primary effect upgraded to level II |
-| 5 | Primary: Regeneration |
-| 6 | Primary: Fire Resistance |
-| 7 | Primary: Saturation |
-| 8 | Primary: Absorption |
-| 9 | Primary: Luck |
+| 1 | Primary: Speed I or Haste I |
+| 2 | Primary: Resistance I or Jump Boost I |
+| 3 | Primary: Strength I |
+| 4 | Secondary: Regeneration I, or select the same Primary power to upgrade it to level II (for example Haste II) |
+| 5 | Primary: Regeneration I |
+| 6 | Primary: Fire Resistance I |
+| 7 | Primary: Saturation I |
+| 8 | Primary: Absorption I |
+| 9 | Primary: Luck I |
 | 10 | When Primary and Secondary match, the Primary effect is upgraded to level III |
 | 16 | Grants the special Flight effect to players with the mod installed |
 
-Levels 1–9 use Minecraft's normal beacon effect application. The port extends the effect-choice list and unlock tiers, then adds the original level-10 level-III upgrade and level-16 Flight behavior. Luck also adds levels to Fortune and Looting, matching the original mod description.
+Levels 1–9 use Minecraft's normal beacon effect application. The port extends the effect-choice list and unlock tiers, then adds the original level-10 level-III upgrade and level-16 Flight behavior. Luck also adds levels to Fortune and Looting, matching the original mod behavior.
+
+## Gamerules
+
+The original Flight toggle is preserved:
+
+```mcfunction
+/gamerule beaconFlight true
+/gamerule beaconFlight false
+```
+
+It defaults to `true`. Setting it to `false` disables the level-16 Flight effect without affecting the other Beacon powers.
 
 ## Preserved behavior
 - Reuses the original `bigbeacon.png` GUI texture.
@@ -36,8 +47,7 @@ Levels 1–9 use Minecraft's normal beacon effect application. The port extends 
 - Expands the maximum pyramid level from 4 to 16.
 - Keeps the eight original primary effect groups in their original order.
 - Keeps Luck's Fortune and Looting bonuses.
-- Uses NeoForge payload registration and client-extension events for tasks that do not need mixins.
-- Sends the custom Flight effect only to clients that acknowledge having Big Beacons installed, preserving vanilla-client compatibility.
+- Sends the custom Flight effect only to clients with Big Beacons installed, preserving vanilla-client compatibility.
 
 ## Structure note
 
@@ -59,4 +69,4 @@ Original mod: Big Beacons by ColdLavaLamp. The uploaded original JAR contains th
 
 ## Validation status
 
-The source changes have been pushed to the repository. The GitHub Actions build is the compile check; an in-game client/server test is still required to confirm the GUI sprites and every effect tier in your Minecraft instance.
+The source changes are pushed to the repository. A successful GitHub Actions build checks compilation; an in-game client/server test is still required to confirm every effect tier in your Minecraft instance.
