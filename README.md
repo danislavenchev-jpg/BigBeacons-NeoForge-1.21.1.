@@ -46,8 +46,9 @@ It defaults to `true`. Setting it to `false` disables the level-16 Flight effect
 - Moves the payment slot outside the visible screen and bypasses the payment-item check, so selecting beacon powers does not consume or require an ingot.
 - Expands the maximum pyramid level from 4 to 16.
 - Keeps the eight original primary effect groups in their original order.
-- Keeps Luck's Fortune and Looting bonuses.
+- Keeps Luck's Fortune and Looting bonuses using NeoForge's gameplay enchantment APIs.
 - Sends the custom Flight effect only to clients with Big Beacons installed, preserving vanilla-client compatibility.
+- Uses automatic mod-bus detection for the client-only effect display extension.
 
 ## Structure note
 
